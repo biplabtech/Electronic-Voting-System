@@ -1,0 +1,42 @@
+server:
+  port: 8084
+
+spring:
+  application:
+    name: voting-service
+  datasource:
+    url: jdbc:h2:mem:votingdb
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka
+
+security:
+  jwt:
+    secret: c3ByaW5nLWJvb3QtbWljcm9zZXJ2aWNlcy1lbGVjdHJvbmljLXZvdGluZy1zeXN0ZW0tc2VjcmV0LWtleQ==
+    expiration-ms: 3600000
+
+logging:
+  file:
+    name: logs/voting-service.log
+  level:
+    root: INFO
+    com.casestudy: DEBUG
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
